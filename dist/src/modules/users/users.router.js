@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authJwt_1 = require("../../middleware/authJwt");
+const requireRole_1 = require("../../middleware/requireRole");
+const validate_1 = require("../../middleware/validate");
+const borrows_schema_1 = require("../borrows/borrows.schema");
+const users_controller_1 = require("./users.controller");
+const borrows_controller_1 = require("../borrows/borrows.controller");
+const users_schema_1 = require("./users.schema");
+const router = (0, express_1.Router)();
+router.get("/", authJwt_1.authJwt, (0, requireRole_1.requireRole)(["ADMIN"]), (0, validate_1.validate)(users_schema_1.userQuerySchema), users_controller_1.listUsers);
+router.get("/:id", authJwt_1.authJwt, (0, validate_1.validate)(users_schema_1.idParamSchema), users_controller_1.getUserById);
+router.put("/:id", authJwt_1.authJwt, (0, validate_1.validate)(users_schema_1.updateUserSchema), users_controller_1.updateUser);
+router.delete("/:id", authJwt_1.authJwt, (0, requireRole_1.requireRole)(["ADMIN"]), (0, validate_1.validate)(users_schema_1.idParamSchema), users_controller_1.deleteUser);
+router.get("/:id/borrows", authJwt_1.authJwt, (0, validate_1.validate)(borrows_schema_1.historyQuerySchema), borrows_controller_1.userBorrowHistory);
+exports.default = router;
